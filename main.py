@@ -185,7 +185,7 @@ class ImpersonationBot(commands.Bot):
 
         self.web_runner = web.AppRunner(app)
         await self.web_runner.setup()
-        site = web.TCPSite(self.web_runner, "0.0.0.0", API_PORT)
+        site = web.TCPSite(self.web_runner, "127.0.0.1", API_PORT)
         try:
             await site.start()
             print(f"[API] Web API server running on port {API_PORT}")
